@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="description" content="Installable NCAA Baseball 26 college baseball game with Quick Play and Franchise Mode." />
+    <title>NCAA Baseball 26</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="stadium-lights" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="hero card">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow">Installable College Baseball Game</p>
+          <h1>NCAA Baseball 26</h1>
+          <p class="hero-copy">
+            A downloadable browser game experience with instant Quick Play matchups,
+            a persistent Franchise Mode, offline support, and home-screen install for
+            desktop or mobile.
+          </p>
+          <div class="hero-actions">
+            <button id="installButton" class="primary-button hidden">Install Game</button>
+            <span id="installStatus" class="install-pill">Install prompt not available yet</span>
+          </div>
+        </div>
+        <div class="hero-side-panel">
+          <div class="mini-card">
+            <h2>Installable Build</h2>
+            <ul class="feature-list">
+              <li>Offline capable after first launch</li>
+              <li>Saves franchise progress locally</li>
+              <li>Works as a standalone home-screen app</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h2>Choose a Mode</h2>
+            <div class="mode-switcher" role="tablist" aria-label="Game modes">
+              <button class="mode-button active" data-mode="quickPlay" role="tab" aria-selected="true">Quick Play</button>
+              <button class="mode-button" data-mode="franchise" role="tab" aria-selected="false">Franchise Mode</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="quickPlay" class="mode-panel active" role="tabpanel">
+          <div class="panel-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="section-kicker">Instant Matchup</p>
+                  <h2>Quick Play</h2>
+                </div>
+                <span id="gameStatusBadge" class="status-badge">Ready</span>
+              </div>
+
+              <div class="selectors">
+                <label>
+                  Home Team
+                  <select id="homeTeamSelect"></select>
+                </label>
+                <label>
+                  Away Team
+                  <select id="awayTeamSelect"></select>
+                </label>
+              </div>
+
+              <div class="action-row">
+                <button id="simulateGameButton" class="primary-button">Play Ball</button>
+              </div>
+
+              <div id="quickPlaySummary" class="summary-box">
+                Pick two programs and simulate a full NCAA-style game with inning-by-inning results.
+              </div>
+            </article>
+
+            <article class="card scoreboard-card">
+              <div class="card-header">
+                <div>
+                  <p class="section-kicker">Broadcast View</p>
+                  <h2>Scoreboard</h2>
+                </div>
+                <span class="status-badge subtle">9+ innings</span>
+              </div>
+
+              <div class="score-line">
+                <div class="score-team">
+                  <p class="team-label">Away</p>
+                  <h3 id="awayScoreLabel">--</h3>
+                </div>
+                <div class="score-team">
+                  <p class="team-label">Home</p>
+                  <h3 id="homeScoreLabel">--</h3>
+                </div>
+              </div>
+
+              <div id="inningBreakdown" class="inning-breakdown"></div>
+              <div id="quickPlayHighlights" class="log-list compact-log"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="franchise" class="mode-panel" role="tabpanel" aria-hidden="true">
+          <div class="panel-grid franchise-grid">
+            <article class="card franchise-control-card">
+              <div class="card-header">
+                <div>
+                  <p class="section-kicker">Dynasty Control Center</p>
+                  <h2>Franchise Setup</h2>
+                </div>
+                <span id="seasonPhaseBadge" class="status-badge">Offseason</span>
+              </div>
+
+              <label>
+                Program
+                <select id="franchiseTeamSelect"></select>
+              </label>
+
+              <div class="franchise-actions">
+                <button id="startFranchiseButton" class="primary-button">Start Dynasty</button>
+                <button id="playWeekButton" class="secondary-button">Play Next Week</button>
+                <button id="recruitButton" class="secondary-button">Recruit Prospects</button>
+                <button id="resetFranchiseButton" class="ghost-button">Reset Save</button>
+              </div>
+
+              <div id="franchiseStatus" class="summary-box compact">
+                Start a franchise to manage your roster, budget, recruiting, and postseason push.
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <p class="section-kicker">Program Snapshot</p>
+                  <h2>Team Dashboard</h2>
+                </div>
+                <span id="saveBadge" class="status-badge subtle">Local save idle</span>
+              </div>
+              <div class="stats-grid">
+                <div>
+                  <p class="stat-label">Week</p>
+                  <strong id="weekValue">0</strong>
+                </div>
+                <div>
+                  <p class="stat-label">Record</p>
+                  <strong id="recordValue">0-0</strong>
+                </div>
+                <div>
+                  <p class="stat-label">Budget</p>
+                  <strong id="budgetValue">$0.0M</strong>
+                </div>
+                <div>
+                  <p class="stat-label">Roster OVR</p>
+                  <strong id="overallValue">0</strong>
+                </div>
+                <div>
+                  <p class="stat-label">Prestige</p>
+                  <strong id="prestigeValue">0</strong>
+                </div>
+                <div>
+                  <p class="stat-label">Morale</p>
+                  <strong id="moraleValue">0</strong>
+                </div>
+              </div>
+              <div id="goalsBox" class="summary-box compact"></div>
+            </article>
+
+            <article class="card full-width">
+              <div class="card-header">
+                <div>
+                  <p class="section-kicker">Weekly Schedule</p>
+                  <h2>Season Roadmap</h2>
+                </div>
+              </div>
+              <div id="scheduleList" class="schedule-list"></div>
+            </article>
+
+            <article class="card full-width">
+              <div class="card-header">
+                <div>
+                  <p class="section-kicker">Program Feed</p>
+                  <h2>Activity Log</h2>
+                </div>
+              </div>
+              <div id="franchiseLog" class="log-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
